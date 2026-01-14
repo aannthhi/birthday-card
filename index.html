@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Birthday Card</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: Helvetica, sans-serif;
+        }
+
+        .card-container {
+            width: 90vw;
+            height: 50.625vw; /* 16:9 Ratio */
+            max-width: 800px;
+            max-height: 450px;
+            perspective: 1500px;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 15px;
+        }
+
+        .card.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            overflow: hidden;
+            background-color: #fff;
+        }
+
+        .card-face img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: #fff;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        .hint {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #1e88e5;
+            font-size: 18px;
+            font-weight: bold;
+            white-space: nowrap;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-10px);}
+            60% {transform: translateX(-50%) translateY(-5px);}
+        }
+
+        @media (orientation: portrait) {
+            .card-container {
+                width: 95vw;
+                height: 53.43vw;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="card" id="birthdayCard">
+            <div class="card-face card-front">
+                <img src="https://i.postimg.cc/bw5xJ9wf/BDAY1.jpg" alt="Front Side">
+            </div>
+            <div class="card-face card-back">
+                <img src="https://i.postimg.cc/y8Gmdy8H/BDAY2.jpg" alt="Back Side">
+            </div>
+        </div>
+        <div class="hint">Πάτα πάνω! </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('birthdayCard');
+        
+        card.addEventListener('click', function() {
+            this.classList.toggle('is-flipped');
+        });
+
+        // Touch support for mobile
+        card.addEventListener('touchstart', function(e) {
+        }, {passive: true});
+    </script>
+</body>
+</html>
